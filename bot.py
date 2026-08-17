@@ -1,22 +1,23 @@
 import telebot
-import time
+import os
 
-TOKEN = "8839165135:AAGWGLua5NWWXsh9__x-a777JX5jgYIM7Wg"
+TOKEN = os.getenv("TOKEN")
 bot = telebot.TeleBot(TOKEN)
 
 @bot.message_handler(commands=['start'])
 def start(message):
-    bot.send_message(message.chat.id, "✅ БОТ РАБОТАЕТ!")
+    bot.send_message(message.chat.id, "✅ Бот живой!")
 
 @bot.message_handler(commands=['quiz'])
 def quiz(message):
-    keyboard = telebot.types.InlineKeyboardMarkup()
-    btn1 = telebot.types.InlineKeyboardButton("8", callback_data="0")
-    btn2 = telebot.types.InlineKeyboardButton("9", callback_data="1")
-    btn3 = telebot.types.InlineKeyboardButton("7", callback_data="2")
-    btn4 = telebot.types.InlineKeyboardButton("10", callback_data="3")
-    keyboard.row(btn1, btn2, btn3, btn4)
-    bot.send_message(message.chat.id, "Сколько планет в Солнечной системе?", reply_markup=keyboard)
+    kb = telebot.types.InlineKeyboardMarkup()
+    kb.row(
+        telebot.types.InlineKeyboardButton("8", callback_data="0"),
+        telebot.types.InlineKeyboardButton("9", callback_data="1"),
+        telebot.types.InlineKeyboardButton("7", callback_data="2"),
+        telebot.types.InlineKeyboardButton("10", callback_data="3")
+    )
+    bot.send_message(message.chat.id, "Сколько планет в Солнечной системе?", reply_markup=kb)
 
 @bot.callback_query_handler(func=lambda call: True)
 def answer(call):
